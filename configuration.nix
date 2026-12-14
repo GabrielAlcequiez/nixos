@@ -1,0 +1,103 @@
+{ config, lib, pkgs, ... }:
+
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ];
+
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.zswap.enable = true;
+
+  networking.hostName = "nixos33";
+  networking.networkmanager.enable = true;
+
+  time.timeZone = "America/Santo_Domingo";
+
+  
+  services = {
+    desktopManager.plasma6.enable = true;
+    displayManager.sddm.enable = true;
+  };
+
+  # NVIDIA Drivers and Config
+  services.xserver.videoDrivers = [ "nvidia" "amdgpu"];
+  hardware = {
+    graphics.enable = true;
+
+    nvidia = {
+      package = config.boot.kernelPackages.nvidiaPackages.production;
+      open = true;
+      dynamicBoost.enable = true;
+      nvidiaPersistenced = false;
+      modesetting.enable = true;
+
+      powerManagement = {
+	      enable = true;
+  	    finegrained = true;
+      };
+
+      prime = {
+        offload = {
+	      enable = true;
+	      enableOffloadCmd = true;
+        };
+
+        nvidiaBusId = "PCI:1:0:0";
+        amdgpuBusId = "PCI:5:0:0";
+      };
+    };
+  };
+
+  boot.kernelParams = [
+    "hid_apple.fnmode=2"
+  ];
+
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+  
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+ 
+  services.libinput.enable = true;
+
+  users.users.gxbbab = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
+    packages = with pkgs; [
+      tree
+    ];
+  };
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ]; 
+  nixpkgs.config.allowUnfree = true;
+
+  programs.firefox.enable = true;
+  
+  environment.systemPackages = with pkgs; [
+    vim
+    wget
+    neovim
+    fastfetch
+    btop
+    kitty
+    git
+    spotify
+  ];
+
+  system.stateVersion = "26.11";
+}
+
