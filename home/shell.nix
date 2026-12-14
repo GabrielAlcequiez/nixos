@@ -12,7 +12,7 @@
     enable = true;
     shellAliases = {
       btw = "echo I use NixOS btw";
-      rbf = "sudo nixos-rebuild switch --flake ~/nixos33-dotfiles";
+      rbf = "nixos-rebuild switch --flake ~/nixos33";
     };
   };
 }
