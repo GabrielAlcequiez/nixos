@@ -4,6 +4,8 @@
 
   imports = [
     ./shell.nix
+    ./nixcord.nix
+
   ];
 
   home.username = "gxbbab";
