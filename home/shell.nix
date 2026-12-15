@@ -12,7 +12,7 @@
     enable = true;
     shellAliases = {
       btw = "echo I use NixOS btw";
-      rbf = "nixos-rebuild switch --flake ~/nixos";
+      rbf = "nixos-rebuild switch --flake ~/nixos --sudo";
     };
   };
 }

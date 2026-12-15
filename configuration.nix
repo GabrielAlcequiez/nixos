@@ -96,11 +96,10 @@
     kitty
     git
     spotify
-    teams
+    teams-for-linux
     vscode
   ];
   
-  nixpkgs.config.allowUnsupportedSystem = true;
   system.stateVersion = "26.11";
 }
 
