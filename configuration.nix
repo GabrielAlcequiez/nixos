@@ -72,7 +72,7 @@
 
   users.users.gxbbab = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "networkmanager" "docker" ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
       tree
     ];
@@ -86,6 +86,8 @@
   nixpkgs.config.allowUnfree = true;
 
   programs.firefox.enable = true;
+
+  virtualisation.docker.enable = true;
   
   environment.systemPackages = with pkgs; [
     vim
@@ -98,8 +100,23 @@
     spotify
     teams-for-linux
     vscode
+    docker-compose
+    dbeaver-bin
   ];
   
+
+  programs.nix-ld = {      
+  enable = true;        
+  libraries = with pkgs; [
+    stdenv.cc.cc.lib     
+    zlib                 
+    openssl            
+    icu                 
+    krb5                
+  ];
+};
+
+
   system.stateVersion = "26.11";
 }
 
