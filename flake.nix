@@ -16,9 +16,13 @@
 
     nixcord.url = "github:4evy/nixcord";
 
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+    };
+
   }; 
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, noctalia, ... }@inputs:
   let
     pkgs-unstable = import nixpkgs-unstable {
         system = "x86_64-linux";

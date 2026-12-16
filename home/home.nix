@@ -5,7 +5,7 @@
   imports = [
     ./shell.nix
     ./nixcord.nix
-
+    ./noctalia.nix
   ];
 
   home.username = "gxbbab";

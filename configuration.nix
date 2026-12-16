@@ -116,6 +116,16 @@
   ];
 };
 
+  services.displayManager.defaultSession = "plasma";
+  # Niri/Noctalia specific configs
+  programs.niri.enable = true;
+  services.power-profiles-daemon.enable = true;
+  services.upower.enable = true;
+
+  nix.settings = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+  };
 
   system.stateVersion = "26.11";
 }
