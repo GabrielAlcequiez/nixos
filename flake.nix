@@ -20,6 +20,15 @@
       url = "github:noctalia-dev/noctalia";
     };
 
+    umbriel = {
+      url = "github:noctalia-dev/umbriel";
+    };
+
+    noctalia-greeter = {
+      url = "github:noctalia-dev/noctalia-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   }; 
 
   outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, noctalia, ... }@inputs:
@@ -31,11 +40,12 @@
   in {
     nixosConfigurations.nixos33 = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit pkgs-unstable; };
+      specialArgs = { inherit inputs pkgs-unstable; };
       modules = [
         disko.nixosModules.disko
         ./disko.nix
         ./configuration.nix
+        inputs.noctalia-greeter.nixosModules.default
         home-manager.nixosModules.home-manager
         {
           home-manager = {

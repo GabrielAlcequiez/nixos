@@ -6,6 +6,7 @@
     ./shell.nix
     ./nixcord.nix
     ./noctalia.nix
+    ./umbriel.nix
   ];
 
   home.username = "gxbbab";

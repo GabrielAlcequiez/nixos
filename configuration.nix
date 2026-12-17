@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
   imports =
@@ -16,11 +16,25 @@
 
   time.timeZone = "America/Santo_Domingo";
 
-  
-  services = {
-    desktopManager.plasma6.enable = true;
-    displayManager.sddm.enable = true;
+  # El módulo del proyecto reemplaza al de nixpkgs (declara la misma opción)
+  disabledModules = [ "services/display-managers/noctalia-greeter.nix" ];
+
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    settings = {
+      keyboard.layout = "us";
+      cursor = {
+        theme = "Bibata-Modern-Ice";
+        size = 24;
+        path = pkgs.bibata-cursors;
+      };
+    };
   };
+
+  # Registrar la sesión de Umbriel en el greeter
+  services.displayManager.sessionPackages = [
+    inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
 
   # NVIDIA Drivers and Config
   services.xserver.videoDrivers = [ "nvidia" "amdgpu"];
@@ -102,6 +116,7 @@
     vscode
     docker-compose
     dbeaver-bin
+    claude-code
   ];
   
 
@@ -116,7 +131,6 @@
   ];
 };
 
-  services.displayManager.defaultSession = "plasma";
   # Niri/Noctalia specific configs
   programs.niri.enable = true;
   services.power-profiles-daemon.enable = true;
