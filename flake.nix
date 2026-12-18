@@ -29,9 +29,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    helium = {
+      url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   }; 
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, noctalia, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, noctalia, helium, ... }@inputs:
   let
     pkgs-unstable = import nixpkgs-unstable {
         system = "x86_64-linux";

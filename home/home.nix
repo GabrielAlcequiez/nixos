@@ -7,6 +7,7 @@
     ./nixcord.nix
     ./noctalia.nix
     ./umbriel.nix
+    ./helium.nix
   ];
 
   home.username = "gxbbab";
