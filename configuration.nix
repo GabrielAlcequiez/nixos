@@ -31,10 +31,6 @@
     };
   };
 
-  # Registrar la sesión de Umbriel en el greeter
-  services.displayManager.sessionPackages = [
-    inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
 
   # NVIDIA Drivers and Config
   services.xserver.videoDrivers = [ "nvidia" "amdgpu"];
