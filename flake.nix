@@ -16,15 +16,6 @@
 
     nixcord.url = "github:4evy/nixcord";
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-    };
-
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -32,7 +23,7 @@
 
   }; 
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, noctalia, helium, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, helium, ... }@inputs:
   let
     pkgs-unstable = import nixpkgs-unstable {
         system = "x86_64-linux";
@@ -46,7 +37,6 @@
         disko.nixosModules.disko
         ./disko.nix
         ./configuration.nix
-        inputs.noctalia-greeter.nixosModules.default
         home-manager.nixosModules.home-manager
         {
           home-manager = {

@@ -2,8 +2,9 @@
 
 {
   imports =
-    [ # Include the results of the hardware scan.
+    [ 
       ./hardware-configuration.nix
+      ./modules/kde.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -15,22 +16,6 @@
   networking.networkmanager.enable = true;
 
   time.timeZone = "America/Santo_Domingo";
-
-  # El módulo del proyecto reemplaza al de nixpkgs (declara la misma opción)
-  disabledModules = [ "services/display-managers/noctalia-greeter.nix" ];
-
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    settings = {
-      keyboard.layout = "us";
-      cursor = {
-        theme = "Bibata-Modern-Ice";
-        size = 24;
-        path = pkgs.bibata-cursors;
-      };
-    };
-  };
-
 
   # NVIDIA Drivers and Config
   services.xserver.videoDrivers = [ "nvidia" "amdgpu"];
@@ -126,16 +111,6 @@
     krb5                
   ];
 };
-
-  # Niri/Noctalia specific configs
-  programs.niri.enable = true;
-  services.power-profiles-daemon.enable = true;
-  services.upower.enable = true;
-
-  nix.settings = {
-    extra-substituters = [ "https://noctalia.cachix.org" ];
-    extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
-  };
 
   system.stateVersion = "26.11";
 }

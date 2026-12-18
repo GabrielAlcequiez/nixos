@@ -5,7 +5,6 @@
   imports = [
     ./shell.nix
     ./nixcord.nix
-    ./noctalia.nix
     ./helium.nix
   ];
 
