@@ -6,7 +6,6 @@
     ./shell.nix
     ./nixcord.nix
     ./noctalia.nix
-    ./umbriel.nix
     ./helium.nix
   ];
 

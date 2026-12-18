@@ -20,10 +20,6 @@
       url = "github:noctalia-dev/noctalia";
     };
 
-    umbriel = {
-      url = "github:noctalia-dev/umbriel";
-    };
-
     noctalia-greeter = {
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
