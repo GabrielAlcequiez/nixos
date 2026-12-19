@@ -10,6 +10,7 @@
       ./modules/audio.nix
       ./modules/bluetooth.nix
       ./modules/docker.nix
+      ./modules/gaming.nix
       ./modules/nix-ld.nix
       ./modules/packages.nix
     ];
