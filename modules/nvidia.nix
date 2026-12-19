@@ -3,6 +3,11 @@
 {
   # NVIDIA Drivers and Config
   services.xserver.videoDrivers = [ "nvidia" "amdgpu"];
+
+  # Evita que el puerto PCIe de la dGPU (GPP0, donde va el HDMI) despierte la laptop
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="pci", KERNEL=="0000:00:01.1", ATTR{power/wakeup}="disabled"
+  '';
   hardware = {
     graphics.enable = true;
 

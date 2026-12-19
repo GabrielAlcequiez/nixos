@@ -22,6 +22,9 @@
 
   boot.kernelParams = [
     "hid_apple.fnmode=2"
+    # El evento ACPI en GPIO 4 se dispara al suspender con monitor externo
+    # (HDMI en la dGPU) y despierta la laptop de inmediato.
+    "gpiolib_acpi.ignore_wake=AMDI0030:00@4"
   ];
 
   networking.hostName = "nixos33";
