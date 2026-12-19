@@ -2,10 +2,16 @@
 
 {
   imports =
-    [ 
+    [
       ./hardware-configuration.nix
       ./modules/kde.nix
       ./modules/auto-cpufreq.nix
+      ./modules/nvidia.nix
+      ./modules/audio.nix
+      ./modules/bluetooth.nix
+      ./modules/docker.nix
+      ./modules/nix-ld.nix
+      ./modules/packages.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -13,109 +19,27 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.zswap.enable = true;
 
+  boot.kernelParams = [
+    "hid_apple.fnmode=2"
+  ];
+
   networking.hostName = "nixos33";
   networking.networkmanager.enable = true;
 
   time.timeZone = "America/Santo_Domingo";
 
-  # NVIDIA Drivers and Config
-  services.xserver.videoDrivers = [ "nvidia" "amdgpu"];
-  hardware = {
-    graphics.enable = true;
-
-    nvidia = {
-      package = config.boot.kernelPackages.nvidiaPackages.production;
-      open = true;
-      dynamicBoost.enable = true;
-      nvidiaPersistenced = false;
-      modesetting.enable = true;
-
-      powerManagement = {
-	      enable = true;
-  	    finegrained = true;
-      };
-
-      prime = {
-        offload = {
-	      enable = true;
-	      enableOffloadCmd = true;
-        };
-
-        nvidiaBusId = "PCI:1:0:0";
-        amdgpuBusId = "PCI:5:0:0";
-      };
-    };
-  };
-
-  boot.kernelParams = [
-    "hid_apple.fnmode=2"
-  ];
-
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-  
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
- 
-  services.libinput.enable = true;
- 
   programs.zsh.enable = true;
   users.users.gxbbab = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "docker" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "networkmanager" "docker" ];
     packages = with pkgs; [
       tree
     ];
-
     shell = pkgs.zsh;
   };
 
-  fonts.packages = with pkgs; [
-    nerd-fonts.jetbrains-mono
-  ];
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ]; 
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
-
-  programs.firefox.enable = true;
-
-  virtualisation.docker.enable = true;
-  
-  environment.systemPackages = with pkgs; [
-    vim
-    wget
-    neovim
-    fastfetch
-    btop
-    ghostty
-    git
-    spotify
-    teams-for-linux
-    vscode
-    docker-compose
-    dbeaver-bin
-    claude-code
-  ];
-  
-
-  programs.nix-ld = {      
-  enable = true;        
-  libraries = with pkgs; [
-    stdenv.cc.cc.lib     
-    zlib                 
-    openssl            
-    icu                 
-    krb5                
-  ];
-};
 
   system.stateVersion = "26.11";
 }
-

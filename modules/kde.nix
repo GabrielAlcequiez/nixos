@@ -1,7 +1,7 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
-  services = {    
+  services = {
     desktopManager.plasma6.enable = true;
 
     displayManager.sddm = {
@@ -9,4 +9,8 @@
       wayland.enable = true;
     };
   };
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
 }
