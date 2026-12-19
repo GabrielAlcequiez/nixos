@@ -5,6 +5,7 @@
     [ 
       ./hardware-configuration.nix
       ./modules/kde.nix
+      ./modules/auto-cpufreq.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
