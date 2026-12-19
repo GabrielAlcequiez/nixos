@@ -64,13 +64,16 @@
   };
  
   services.libinput.enable = true;
-
+ 
+  programs.zsh.enable = true;
   users.users.gxbbab = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "docker" ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
       tree
     ];
+
+    shell = pkgs.zsh;
   };
 
   fonts.packages = with pkgs; [
@@ -90,7 +93,7 @@
     neovim
     fastfetch
     btop
-    kitty
+    ghostty
     git
     spotify
     teams-for-linux
