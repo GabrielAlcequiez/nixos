@@ -3,7 +3,7 @@
   programs.git = {
     enable = true;
     settings = {
-      user.name = "Gabriel Alcequiez";
+      user.name = "galcequiez";
       user.email = "214033266+galcequiez@users.noreply.github.com";
     };
   };
