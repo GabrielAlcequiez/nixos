@@ -21,6 +21,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    claude-desktop = {
+      url = "github:GabrielAlcequiez/claude-desktop-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   }; 
 
   outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, helium, ... }@inputs:

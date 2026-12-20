@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "claude-desktop": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797735146,
+        "narHash": "sha256-EqzjNxWQmu5k/kv7uGr95Wgbntcrxrl+sYyHHVts6a4=",
+        "owner": "GabrielAlcequiez",
+        "repo": "claude-desktop-nix",
+        "rev": "c36c8901c38fd48a429cf5d7774d6f0f920b6aff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "GabrielAlcequiez",
+        "repo": "claude-desktop-nix",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -202,6 +222,7 @@
     },
     "root": {
       "inputs": {
+        "claude-desktop": "claude-desktop",
         "disko": "disko",
         "helium": "helium",
         "home-manager": "home-manager",

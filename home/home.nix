@@ -6,6 +6,7 @@
     ./shell.nix
     ./nixcord.nix
     ./helium.nix
+    ./claude-desktop.nix
   ];
 
   home.username = "gxbbab";
