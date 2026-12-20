@@ -7,15 +7,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1797735146,
-        "narHash": "sha256-EqzjNxWQmu5k/kv7uGr95Wgbntcrxrl+sYyHHVts6a4=",
-        "owner": "GabrielAlcequiez",
+        "lastModified": 1797735729,
+        "narHash": "sha256-64VVsik7D9ernMSUiwzQaPtgOxsi7wJQhtroDr8iGds=",
+        "owner": "galcequiez",
         "repo": "claude-desktop-nix",
-        "rev": "c36c8901c38fd48a429cf5d7774d6f0f920b6aff",
+        "rev": "ceaa445b2ec8b902e599f2578ecfb0776e80e4ca",
         "type": "github"
       },
       "original": {
-        "owner": "GabrielAlcequiez",
+        "owner": "galcequiez",
         "repo": "claude-desktop-nix",
         "type": "github"
       }

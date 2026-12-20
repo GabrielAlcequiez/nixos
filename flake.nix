@@ -22,7 +22,7 @@
     };
 
     claude-desktop = {
-      url = "github:GabrielAlcequiez/claude-desktop-nix";
+      url = "github:galcequiez/claude-desktop-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
