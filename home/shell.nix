@@ -4,7 +4,7 @@
     enable = true;
     settings = {
       user.name = "Gabriel Alcequiez";
-      user.email = "gxbbab@gmail.com";
+      user.email = "214033266+galcequiez@users.noreply.github.com";
     };
   };
 
