@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797735729,
-        "narHash": "sha256-64VVsik7D9ernMSUiwzQaPtgOxsi7wJQhtroDr8iGds=",
+        "lastModified": 1797895882,
+        "narHash": "sha256-+Pbk7DmiNOzSiiexJfns+WKOAGUDmgl07jezbDoZ8SA=",
         "owner": "galcequiez",
         "repo": "claude-desktop-nix",
-        "rev": "ceaa445b2ec8b902e599f2578ecfb0776e80e4ca",
+        "rev": "161909b5c3a3f2917dd318835be279d10beddd86",
         "type": "github"
       },
       "original": {
