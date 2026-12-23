@@ -17,5 +17,6 @@
     docker-compose
     dbeaver-bin
     claude-code
+    onlyoffice-desktopeditors
   ];
 }
